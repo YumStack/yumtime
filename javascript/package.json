@@ -1,0 +1,12 @@
+{
+  "name": "yumtime-javascript-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node example.mjs",
+    "dev": "npx serve ."
+  },
+  "dependencies": {
+    "yumtime": "^0.1.0"
+  }
+}

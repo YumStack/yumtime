@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YumTime JS Example</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #121a33;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.14);
+      --text: #f5f7ff;
+      --muted: #b8c2e3;
+      --accent: #7c5cff;
+      --accent2: #22c55e;
+      --accent3: #f59e0b;
+      --danger: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 500px at 10% -10%, #3b2a7a 0%, transparent 60%),
+        radial-gradient(800px 400px at 100% 0%, #0f766e 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, #0a0f1d 100%);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 20px 56px; }
+    .badge {
+      display: inline-block; padding: 8px 12px; border-radius: 999px;
+      background: rgba(124,92,255,0.18); border: 1px solid rgba(124,92,255,0.35);
+      color: #ddd6ff; font-size: 13px; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; }
+    h1 span { color: #bda7ff; }
+    .lead { margin: 14px 0 0; max-width: 760px; color: var(--muted); font-size: 1.05rem; }
+    .install {
+      margin-top: 22px; background: #0a0f1f; border: 1px solid #2a355f; border-radius: 14px;
+      padding: 14px 16px; color: #dbe4ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow-x: auto; box-shadow: inset 0 0 0 1px rgba(124,92,255,0.08);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 28px; }
+    .card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 20px;
+      backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.94rem; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .field { flex: 1 1 90px; min-width: 90px; }
+    label { display: block; font-size: 12px; color: #c9d3f2; margin-bottom: 6px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #3a456f;
+      background: rgba(10,15,31,0.8); color: var(--text); font: inherit;
+    }
+    input:focus, select:focus { outline: 2px solid rgba(124,92,255,0.35); border-color: #7c5cff; }
+    button {
+      margin-top: 14px; padding: 10px 14px; border-radius: 10px; border: 0; cursor: pointer;
+      font: inherit; font-weight: 700; color: white; background: linear-gradient(135deg, var(--accent), #5b8dff);
+    }
+    button:hover { filter: brightness(1.06); }
+    .result {
+      margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.25); min-height: 52px;
+    }
+    .result .main { font-weight: 700; color: #bbf7d0; word-break: break-word; }
+    .result .sub { margin-top: 4px; color: #cdebd7; font-size: 0.9rem; white-space: pre-line; }
+    .result.error { background: rgba(251,113,133,0.1); border-color: rgba(251,113,133,0.25); }
+    .result.error .main { color: #fecdd3; }
+    .code {
+      margin-top: 28px; background: #0a0f1f; border: 1px solid #2a355f; border-radius: 16px; padding: 18px;
+    }
+    .code h3 { margin: 0 0 10px; font-size: 1rem; color: #e7eaff; }
+    pre { margin: 0; overflow-x: auto; color: #dbe4ff; font-size: 13px; line-height: 1.6; }
+    .token-key { color: #93c5fd; } .token-str { color: #86efac; } .token-fn { color: #fcd34d; }
+    .footer { margin-top: 20px; color: var(--muted); font-size: 0.88rem; }
+    a { color: #c4b5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">YumStack Soft • YumTime JS Example</div>
+    <h1>Colorful <span>YumTime</span> API Integration</h1>
+    <p class="lead">A modern JavaScript example for converting Gregorian and Ethiopian dates/times using the <code>yumtime</code> npm package.</p>
+
+    <div class="install">npm install yumtime</div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Gregorian → Ethiopian</h2>
+        <p>Convert a Gregorian date and format it in multiple languages.</p>
+        <div class="row">
+          <div class="field"><label for="gy">Year</label><input id="gy" type="number" value="2026"></div>
+          <div class="field"><label for="gm">Month</label><input id="gm" type="number" min="1" max="12" value="12"></div>
+          <div class="field"><label for="gd">Day</label><input id="gd" type="number" min="1" max="31" value="11"></div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <div class="field">
+            <label for="lang">Language</label>
+            <select id="lang">
+              <option value="amharic">Amharic</option>
+              <option value="english">English</option>
+              <option value="tigrinya">Tigrinya</option>
+              <option value="oromo">Afaan Oromo</option>
+            </select>
+          </div>
+        </div>
+        <button id="convertDate">Convert Date</button>
+        <div id="dateResult" class="result"></div>
+      </section>
+
+      <section class="card">
+        <h2>Gregorian Time → Ethiopian Time</h2>
+        <p>Convert 24-hour time to Ethiopian day/night clock.</p>
+        <div class="row">
+          <div class="field"><label for="gh">Hour (0-23)</label><input id="gh" type="number" min="0" max="23" value="15"></div>
+          <div class="field"><label for="gmin">Minute</label><input id="gmin" type="number" min="0" max="59" value="30"></div>
+        </div>
+        <button id="convertTime">Convert Time</button>
+        <div id="timeResult" class="result"></div>
+      </section>
+    </div>
+
+    <div class="code">
+      <h3>JavaScript integration</h3>
+<pre><span class="token-key">import</span> { toEthiopian, formatEthiopian } <span class="token-key">from</span> <span class="token-str">'yumtime'</span>;
+
+<span class="token-key">const</span> eth = <span class="token-fn">toEthiopian</span>(2026, 12, 11);
+console.<span class="token-fn">log</span>(eth); <span class="token-str">// { year: 2019, month: 4, day: 2 }</span>
+
+console.<span class="token-fn">log</span>(<span class="token-fn">formatEthiopian</span>(eth, <span class="token-str">'amharic'</span>));
+<span class="token-str">// ታህሳስ 2 2019</span></pre>
+    </div>
+
+    <p class="footer">Browser demo loads <code>yumtime</code> from <code>esm.sh</code>. For local Node usage, run <code>npm install</code> then <code>npm start</code>.</p>
+  </div>
+
+  <script type="module">
+    import { toEthiopian, toEthiopianTime, formatEthiopian, getSupportedLanguages } from 'https://esm.sh/yumtime@0.1.0';
+
+    const $ = (id) => document.getElementById(id);
+
+    function show(el, main, sub = '', err = false) {
+      el.className = 'result' + (err ? ' error' : '');
+      el.innerHTML = `<div class="main"></div>${sub ? '<div class="sub"></div>' : ''}`;
+      el.querySelector('.main').textContent = main;
+      if (sub) el.querySelector('.sub').textContent = sub;
+    }
+
+    function convertDate() {
+      const el = $('dateResult');
+      try {
+        const y = Number($('gy').value);
+        const m = Number($('gm').value);
+        const d = Number($('gd').value);
+        const lang = $('lang').value;
+        const eth = toEthiopian(y, m, d);
+        const lines = getSupportedLanguages().map((l) => `${l}: ${formatEthiopian(eth, l)}`).join('\n');
+        show(el, `${eth.year}/${eth.month}/${eth.day} — ${formatEthiopian(eth, lang)}`, lines);
+      } catch (e) {
+        show(el, e.message, '', true);
+      }
+    }
+
+    function convertTime() {
+      const el = $('timeResult');
+      try {
+        const h = Number($('gh').value);
+        const min = Number($('gmin').value);
+        const t = toEthiopianTime(h, min);
+        show(el, `${t.hour}:${String(t.minute).padStart(2, '0')} ${t.period}`, `Gregorian ${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')} → Ethiopian ${t.hour}:${String(t.minute).padStart(2,'0')} ${t.period}`);
+      } catch (e) {
+        show(el, e.message, '', true);
+      }
+    }
+
+    $('convertDate').addEventListener('click', convertDate);
+    $('convertTime').addEventListener('click', convertTime);
+    $('lang').addEventListener('change', convertDate);
+    convertDate();
+    convertTime();
+  </script>
+</body>
+</html>
