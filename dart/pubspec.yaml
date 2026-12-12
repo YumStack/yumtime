@@ -1,2 +1,12 @@
 name: yumtime
+description: YumTime - Ethiopian (Ge'ez) calendar and time conversion library by YumStack Soft.
 version: 0.1.0
+homepage: https://github.com/YumStack/yumtime
+repository: https://github.com/YumStack/yumtime
+issue_tracker: https://github.com/YumStack/yumtime/issues
+
+environment:
+  sdk: ^3.0.0
+
+dev_dependencies:
+  test: ^1.25.0
