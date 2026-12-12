@@ -1,5 +1,27 @@
 {
   "name": "yumstack/yumtime",
-  "description": "YumTime",
-  "type": "library"
+  "description": "YumTime: Ethiopian (Ge'ez) calendar and time conversion library (Gregorian ↔ Ethiopian) with Amharic, English, Tigrinya, and Afaan Oromo support.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "YumStack Soft"
+    }
+  ],
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "YumStack\\YumTime\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "YumStack\\YumTime\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/YumTimeTest.php"
+  }
 }
